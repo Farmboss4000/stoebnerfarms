@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stoebner Farms — Sustainable Beef, Pork & Honey in Carver County, MN</title>
+  <meta name="description" content="Stoebner Farms is a sustainable farm in Carver County, Minnesota focused on beef, pork, and honey production. All-natural products, free-range pastures, local pickup at the farm." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14L16 4l12 10v14H4z" />
+            <path d="M12 28v-8h8v8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Stoebner Farms</span>
+          <span class="brand-tag">Carver County, Minnesota</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#products">Shop</a>
+        <a href="#about">Our Farm</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-button" id="cartButton" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+        </svg>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">All-natural · Free-range pastures · Sustainable</span>
+          <h1>Sustainable farming<br />in Carver County.</h1>
+          <p class="lede">
+            Stoebner Farms is a family-run sustainable farm in Carver County, Minnesota,
+            focused on beef, pork, and honey production. Our products are all natural,
+            and our animals are raised in free-range pastures — the way it should be.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">Shop the Farm Store</a>
+            <a href="#about" class="btn btn-ghost">Our Approach</a>
+          </div>
+          <ul class="hero-badges">
+            <li>
+              <strong>100%</strong>
+              <span>All-natural</span>
+            </li>
+            <li>
+              <strong>Free-range</strong>
+              <span>Pastures</span>
+            </li>
+            <li>
+              <strong>Local</strong>
+              <span>Farm pickup</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-card hero-card-1">
+            <div class="hero-emoji">🐄</div>
+            <div>
+              <strong>Grass-fed beef</strong>
+              <span>From our pastures</span>
+            </div>
+          </div>
+          <div class="hero-card hero-card-2">
+            <div class="hero-emoji">🍯</div>
+            <div>
+              <strong>Pure honey</strong>
+              <span>From our hives</span>
+            </div>
+          </div>
+          <div class="hero-card hero-card-3">
+            <div class="hero-emoji">🐖</div>
+            <div>
+              <strong>Free-range pork</strong>
+              <span>All-natural</span>
+            </div>
+          </div>
+          <div class="hero-blob"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The Farm Store</span>
+          <h2>Shop our farm</h2>
+          <p>All-natural beef, pork, eggs, and honey from our family farm. Order online and pick up directly at the farm.</p>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="filter-btn is-active" data-filter="all">All products</button>
+          <button class="filter-btn" data-filter="beef">Beef</button>
+          <button class="filter-btn" data-filter="pork">Pork</button>
+          <button class="filter-btn" data-filter="eggs">Eggs</button>
+          <button class="filter-btn" data-filter="honey">Honey</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="about-art" aria-hidden="true">
+          <div class="about-photo">🌾</div>
+          <div class="about-stat">
+            <strong>Carver County</strong>
+            <span>Minnesota</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Our approach</span>
+          <h2>Sustainably raised. All natural. Always.</h2>
+          <p>
+            Stoebner Farms is a sustainable farm in Carver County, Minnesota, focused on
+            beef, pork, and honey production. Our animals are raised in free-range pastures
+            and our products are all natural — no shortcuts, no nonsense.
+          </p>
+          <p>
+            We believe good food starts with healthy land and well-cared-for animals.
+            That's why we offer our products with local pickup directly at our farm —
+            so you can see where your food comes from and meet the people who raise it.
+          </p>
+          <ul class="value-list">
+            <li><span>✓</span> All-natural products</li>
+            <li><span>✓</span> Free-range pastures</li>
+            <li><span>✓</span> Sustainably raised beef and pork</li>
+            <li><span>✓</span> Honey produced on the farm</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">How it works</span>
+          <h2>From our pasture to your plate.</h2>
+        </div>
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-num">1</div>
+            <h3>Order online</h3>
+            <p>Browse the farm store and add what you need. We restock as the season allows.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">2</div>
+            <h3>We get it ready</h3>
+            <p>Once your order comes in, we'll reach out to coordinate a pickup time that works for you.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">3</div>
+            <h3>Pick up at the farm</h3>
+            <p>Stop by the farm in Carver County to grab your order. Bring a cooler — and say hello to the animals.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">4</div>
+            <h3>Enjoy real food</h3>
+            <p>Cook a meal you can feel good about, knowing exactly where it came from.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Get in touch</span>
+          <h2>Questions? We'd love to hear from you.</h2>
+          <p>
+            Reach out about availability, pickup arrangements, or anything else.
+            We answer every message ourselves — usually within a day or two.
+          </p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label>
+            <span>Your name</span>
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>
+            <span>Phone (optional)</span>
+            <input type="tel" name="phone" autocomplete="tel" />
+          </label>
+          <label>
+            <span>Comments</span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send</button>
+          <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14L16 4l12 10v14H4z" />
+              <path d="M12 28v-8h8v8" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Stoebner Farms</span>
+            <span class="brand-tag">Carver County, Minnesota</span>
+          </span>
+        </div>
+        <p class="footer-blurb">Real food, raised right. Thank you for supporting small family farms.</p>
+      </div>
+      <div>
+        <h4>Visit the farm</h4>
+        <p>Carver County<br />Minnesota</p>
+        <p>Local pickup by appointment</p>
+      </div>
+      <div>
+        <h4>Payment</h4>
+        <p>Pay easily with Venmo: <a href="https://venmo.com/stoebnerfarms" target="_blank" rel="noopener"><strong>@stoebnerfarms</strong></a></p>
+        <p>Or settle up in person at pickup.</p>
+      </div>
+    </div>
+    <div class="container footer-bar">
+      <span>© <span id="year"></span> Stoebner Farms. All rights reserved.</span>
+      <span>Made with care in Minnesota.</span>
+    </div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <p class="cart-empty">Your cart is empty. Time to fill it with good food.</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-totals">
+        <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div class="muted"><span>Shipping</span><span>Calculated at checkout</span></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      <button class="btn-link" id="clearCart">Clear cart</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-btn modal-close" id="closeCheckout" aria-label="Close checkout">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <h2 id="checkoutTitle">Reserve your order</h2>
+      <p class="muted">All orders are picked up directly at the farm in Carver County, MN. Pay with Venmo (<strong>@stoebnerfarms</strong>) when you reserve, or in person at pickup.</p>
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <fieldset>
+          <legend>Contact</legend>
+          <label><span>Full name</span><input type="text" name="name" required autocomplete="name" /></label>
+          <label><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
+          <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Pickup notes</legend>
+          <label><span>When works best for pickup?</span><input type="text" name="pickup-window" placeholder="e.g. weekday evening, Saturday morning" /></label>
+        </fieldset>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <button type="submit" class="btn btn-primary btn-block">Place reservation</button>
+      </form>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+  </div>
+
+  <div class="modal" id="venmoModal" aria-hidden="true">
+    <div class="modal-inner venmo-inner" role="dialog" aria-modal="true" aria-labelledby="venmoTitle">
+      <button class="icon-btn modal-close" id="closeVenmo" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="venmo-success">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h2 id="venmoTitle">Reservation received!</h2>
+      <p class="muted">Order <strong id="venmoOrderId"></strong> · We'll email you to coordinate pickup at the farm.</p>
+
+      <div class="venmo-payment">
+        <div class="venmo-amount">
+          <span>Total to pay</span>
+          <strong id="venmoAmount">$0.00</strong>
+        </div>
+        <a id="venmoPayLink" class="btn btn-venmo btn-block" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M19.5 3h-15A1.5 1.5 0 0 0 3 4.5v15A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 19.5 3zm-2.7 5.4c0 2.4-2 5.6-3.7 7.7H9.6L8.1 7.5l3-.3.8 6.4c.7-1.2 1.6-3 1.6-4.2 0-.7-.1-1.1-.3-1.5l2.7-.5c.4.7.5 1.4.5 2z"/>
+          </svg>
+          Pay with Venmo
+        </a>
+        <p class="venmo-handle">or send to <strong>@stoebnerfarms</strong> directly</p>
+        <div class="venmo-qr" id="venmoQR">
+          <img src="images/venmo-qr.png" alt="Venmo QR code for @stoebnerfarms" onerror="this.style.display='none'; this.parentElement.querySelector('.venmo-qr-fallback').style.display='block';" />
+          <div class="venmo-qr-fallback" style="display:none;">
+            <p class="muted">Scan or tap the button above to pay via Venmo.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost btn-block" id="venmoDone">Done</button>
+    </div>
+    <div class="modal-backdrop" id="venmoBackdrop"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
