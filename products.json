@@ -1,0 +1,87 @@
+{
+  "products": [
+    {
+      "id": "ground-beef",
+      "name": "Ground Beef",
+      "category": "beef",
+      "price": 6.0,
+      "unit": "1 lb pack",
+      "quantity": 0,
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0175.jpg?v=1668986736",
+      "description": "All-natural ground beef from our pasture-raised cattle. Hand-packed in 1 lb portions, perfect for burgers, tacos, or chili."
+    },
+    {
+      "id": "ground-pork",
+      "name": "Ground Pork",
+      "category": "pork",
+      "price": 6.0,
+      "unit": "1 lb pack",
+      "quantity": 25,
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0179.jpg?v=1669002123",
+      "description": "All-natural ground pork from our free-range hogs. Versatile and rich — works in everything from meatballs to stir-fry."
+    },
+    {
+      "id": "ground-pork-sausage",
+      "name": "Ground Pork Sausage",
+      "category": "pork",
+      "price": 6.5,
+      "unit": "1 lb pack",
+      "quantity": 25,
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0181.jpg?v=1669002179",
+      "description": "Lightly seasoned ground pork sausage. Brown it for breakfast scrambles, biscuits and gravy, or hearty pasta."
+    },
+    {
+      "id": "pork-patties",
+      "name": "Seasoned Pork Patties",
+      "category": "pork",
+      "price": 10.0,
+      "unit": "6-pack",
+      "quantity": 15,
+      "tag": "Crowd favorite",
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0180.jpg?v=1669002433",
+      "description": "Pre-formed pork patties, seasoned and ready for the skillet or grill. Six patties per pack."
+    },
+    {
+      "id": "jalapeno-cheddar-brats",
+      "name": "Jalapeño Cheddar Brats",
+      "category": "pork",
+      "price": 10.0,
+      "unit": "6-pack",
+      "quantity": 15,
+      "tag": "Grill-ready",
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0177.jpg?v=1669001957",
+      "description": "Pork brats with diced jalapeño and sharp cheddar. A little heat, a little smoke — made for the grill."
+    },
+    {
+      "id": "blueberry-maple-sausages",
+      "name": "Blueberry Maple Breakfast Sausages",
+      "category": "pork",
+      "price": 15.0,
+      "unit": "12-pack",
+      "quantity": 0,
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/files/Screenshot2023-12-16at10.29.34PM.png?v=1702787520",
+      "description": "Sweet blueberries and real maple syrup folded into our breakfast sausage. Twelve links per pack."
+    },
+    {
+      "id": "farm-fresh-eggs",
+      "name": "Farm Fresh Eggs",
+      "category": "eggs",
+      "price": 4.0,
+      "unit": "Dozen",
+      "quantity": 0,
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0183.jpg?v=1669001506",
+      "description": "Free-range eggs from our hens, gathered fresh. Bright yolks and rich flavor — the way eggs should taste."
+    },
+    {
+      "id": "honey",
+      "name": "Stoebner Farms Honey",
+      "category": "honey",
+      "price": 10.0,
+      "unit": "Jar",
+      "quantity": 12,
+      "tag": "Made on the farm",
+      "image": "https://cdn.shopify.com/s/files/1/0686/0665/6824/products/IMG_0174.jpg?v=1669001730",
+      "description": "Pure honey from our farm — floral, golden, and unfiltered. A sweet finish to anything you cook."
+    }
+  ]
+}

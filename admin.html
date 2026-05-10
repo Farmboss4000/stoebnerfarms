@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Stoebner Farms</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14L16 4l12 10v14H4z" />
+            <path d="M12 28v-8h8v8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Stoebner Farms</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <div class="admin-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Not connected</span>
+      </div>
+      <a href="index.html" class="btn btn-ghost">View site</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+
+      <section class="admin-card" id="setupCard">
+        <h2>One-time setup</h2>
+        <p class="muted">
+          To publish changes to the live site, the admin needs a GitHub Personal Access Token
+          with <strong>repo</strong> scope. The token is stored only in this browser
+          (<code>localStorage</code>) and used to commit <code>products.json</code> to your repo.
+        </p>
+        <ol class="setup-steps">
+          <li>Open <a href="https://github.com/settings/tokens/new?scopes=repo&description=Stoebner%20Farms%20Admin" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (already pre-filled with <strong>repo</strong> scope)</li>
+          <li>Give it a name like <em>Stoebner Farms Admin</em> and pick an expiration</li>
+          <li>Click <strong>Generate token</strong>, copy it, and paste below</li>
+        </ol>
+        <form id="tokenForm" class="token-form">
+          <label>
+            <span>GitHub token</span>
+            <input type="password" id="tokenInput" placeholder="ghp_..." autocomplete="off" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Save token</button>
+        </form>
+        <p class="form-hint" id="tokenHint"></p>
+      </section>
+
+      <section class="admin-card" id="productsCard" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <h2>Products</h2>
+            <p class="muted" id="productsMeta">Loading…</p>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-ghost" id="addProductBtn">+ Add product</button>
+            <button class="btn btn-primary" id="publishBtn" disabled>Publish to live site</button>
+          </div>
+        </div>
+
+        <div class="product-list" id="productList"></div>
+
+        <div class="admin-footer-actions">
+          <button class="btn-link" id="reloadBtn">↻ Reload from live site</button>
+          <button class="btn-link" id="signOutBtn">Sign out (clear saved token)</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal-inner" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-close" id="closeEdit" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <h2 id="editTitle">Edit product</h2>
+      <form id="editForm" class="checkout-form">
+        <input type="hidden" name="id" />
+        <fieldset>
+          <legend>Basics</legend>
+          <label><span>Name</span><input type="text" name="name" required /></label>
+          <label><span>Category</span>
+            <select name="category" required>
+              <option value="beef">Beef</option>
+              <option value="pork">Pork</option>
+              <option value="eggs">Eggs</option>
+              <option value="honey">Honey</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <div class="grid-2">
+            <label><span>Price ($)</span><input type="number" name="price" min="0" step="0.01" required /></label>
+            <label><span>Quantity available</span><input type="number" name="quantity" min="0" step="1" required /></label>
+          </div>
+          <label><span>Unit (e.g. "1 lb pack", "Dozen")</span><input type="text" name="unit" required /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Details</legend>
+          <label><span>Description</span><textarea name="description" rows="3"></textarea></label>
+          <label><span>Image URL (optional)</span><input type="url" name="image" placeholder="https://..." /></label>
+          <label><span>Tag (optional, e.g. "Bestseller")</span><input type="text" name="tag" /></label>
+        </fieldset>
+        <div class="edit-actions">
+          <button type="button" class="btn-link danger" id="deleteBtn" hidden>Delete product</button>
+          <div class="edit-actions-right">
+            <button type="button" class="btn btn-ghost" id="cancelEdit">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-backdrop" id="editBackdrop"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const PRODUCTS = [
+const FALLBACK_PRODUCTS = [
   {
     id: "ground-beef",
     name: "Ground Beef",
@@ -90,15 +90,33 @@ const PRODUCTS = [
 const CART_KEY = "stoebner-farms-cart-v1";
 const formatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
+let PRODUCTS = FALLBACK_PRODUCTS;
 let cart = loadCart();
 let activeFilter = "all";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("year").textContent = new Date().getFullYear();
+  await loadProducts();
   renderProducts();
   renderCart();
   bindUI();
 });
+
+async function loadProducts() {
+  try {
+    const res = await fetch(`products.json?t=${Date.now()}`, { cache: "no-cache" });
+    if (!res.ok) throw new Error("not ok");
+    const data = await res.json();
+    if (Array.isArray(data?.products)) PRODUCTS = data.products;
+  } catch (err) {
+    /* fall back to FALLBACK_PRODUCTS already in PRODUCTS */
+  }
+}
+
+function isSoldOut(product) {
+  if (typeof product.quantity === "number") return product.quantity <= 0;
+  return !!product.soldOut;
+}
 
 function loadCart() {
   try {
@@ -125,27 +143,31 @@ function renderProducts() {
     ? PRODUCTS
     : PRODUCTS.filter((p) => p.category === activeFilter);
 
-  grid.innerHTML = filtered.map((p) => `
+  grid.innerHTML = filtered.map((p) => {
+    const out = isSoldOut(p);
+    const lowStock = !out && typeof p.quantity === "number" && p.quantity > 0 && p.quantity <= 5;
+    return `
     <article class="product-card">
       <div class="product-image" data-cat="${p.category}">
-        ${p.soldOut ? '<span class="sold-out-banner">Sold out</span>' : ""}
+        ${out ? '<span class="sold-out-banner">Sold out</span>' : (lowStock ? `<span class="low-stock-banner">Only ${p.quantity} left</span>` : "")}
         ${p.image
           ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
-          : `<span aria-hidden="true">${p.emoji}</span>`}
+          : `<span aria-hidden="true">${p.emoji || ""}</span>`}
       </div>
       <div class="product-info">
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
         <h3 class="product-name">${p.name}</h3>
-        <p class="product-desc">${p.description}</p>
+        <p class="product-desc">${p.description || ""}</p>
         <div class="product-bottom">
           <div class="product-price">${formatter.format(p.price)}<small>/ ${p.unit}</small></div>
-          <button class="add-btn" data-id="${p.id}" ${p.soldOut ? 'data-out="true" disabled' : ""}>
-            ${p.soldOut ? "Sold out" : "Add to cart"}
+          <button class="add-btn" data-id="${p.id}" ${out ? 'data-out="true" disabled' : ""}>
+            ${out ? "Sold out" : "Add to cart"}
           </button>
         </div>
       </div>
     </article>
-  `).join("");
+  `;
+  }).join("");
 
   grid.querySelectorAll(".add-btn:not([data-out='true'])").forEach((btn) => {
     btn.addEventListener("click", () => addToCart(btn.dataset.id));
