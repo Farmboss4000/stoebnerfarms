@@ -331,9 +331,10 @@
         </a>
         <p class="venmo-handle">or send to <strong>@stoebnerfarms</strong> directly</p>
         <div class="venmo-qr" id="venmoQR">
-          <img src="images/venmo-qr.png" alt="Venmo QR code for @stoebnerfarms" onerror="this.style.display='none'; this.parentElement.querySelector('.venmo-qr-fallback').style.display='block';" />
-          <div class="venmo-qr-fallback" style="display:none;">
-            <p class="muted">Scan or tap the button above to pay via Venmo.</p>
+          <div class="venmo-qr-card">
+            <span class="venmo-qr-label">Or scan to pay</span>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=10&color=008CFF&data=https%3A%2F%2Fvenmo.com%2Fstoebnerfarms" alt="Venmo QR code for @stoebnerfarms" />
+            <span class="venmo-qr-handle">@stoebnerfarms</span>
           </div>
         </div>
       </div>
